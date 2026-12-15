@@ -29,12 +29,8 @@
     />
     <meta name="twitter:card" content="summary_large_image" />
 
-    <!--
-      Quando o app estiver na App Store, descomente e troque o número pelo id do app
-      (aparece na URL da App Store: .../id1234567890). O Safari passa a mostrar o banner
-      "Abrir / Obter" do iOS no topo da página.
-      <meta name="apple-itunes-app" content="app-id=0000000000" />
-    -->
+    <!-- Banner "Abrir / Obter" do Safari no iPhone (id do app na App Store) -->
+    <meta name="apple-itunes-app" content="app-id=6845556438" />
 
     <style>
       :root {
@@ -152,6 +148,10 @@
       }
       .ios-notice strong {
         display: block;
+      }
+      .ios-notice a {
+        color: #fff;
+        font-weight: 700;
       }
       .ios-notice button {
         flex-shrink: 0;
@@ -963,8 +963,8 @@
       <div class="wrap">
         <img src="site/img/apple-touch-icon.png" alt="" width="40" height="40" />
         <p>
-          <strong>Você está no iPhone 📱</strong>
-          Em breve, o app WDI Fit vai abrir automaticamente quando você acessar esta página.
+          <strong>O WDI Fit já está na App Store 🎉</strong>
+          <a href="https://apps.apple.com/br/app/wdi-fit-treino-e-exerc%C3%ADcios/id6845556438" rel="noopener">Baixe grátis no seu iPhone</a>
         </p>
         <button type="button" aria-label="Fechar aviso" data-close-ios>×</button>
       </div>
@@ -995,6 +995,7 @@
               <span class="pill">✅ Grátis</span>
               <span class="pill">🔓 Sem cadastro</span>
               <span class="pill">🏠 Casa ou 🏋️ academia</span>
+              <span class="pill">🍎 Já na App Store</span>
             </div>
             <h1>Abra o app, aperte o play e <em>treine</em>. O resto é com a gente.</h1>
             <p class="lead">
@@ -1243,12 +1244,42 @@
                 <li>Divisões A, AB e ABC, de 3 a 6 dias por semana</li>
                 <li>Clone um treino pronto e ajuste séries, repetições e descanso</li>
                 <li>Monte o seu do zero e compartilhe com amigos por arquivo</li>
+                <li>
+                  Recebeu um treino pelo WhatsApp? Toque em compartilhar, escolha o WDI Fit e ele já
+                  é importado
+                </li>
               </ul>
             </div>
             <div class="phone">
               <img
                 src="site/img/treinos.webp"
                 alt="Lista de grupos de treinos do WDI Fit com 24 grupos e botões Visualizar, Clonar e Usar"
+                width="390"
+                height="844"
+                loading="lazy"
+              />
+            </div>
+          </div>
+
+          <div class="feature flip reveal" id="personal">
+            <div class="feature-text">
+              <span class="eyebrow">Novo · Para personal trainers</span>
+              <h2>Mais de 200 treinos prontos para enviar aos seus alunos</h2>
+              <p>
+                Marque “Sou personal” no perfil e a aba de treinos vira a sua biblioteca: 211 grupos
+                de treinos conhecidos, em 12 categorias e 3 níveis, prontos para adaptar e mandar.
+              </p>
+              <ul class="checks">
+                <li>ABC, ABCD, Push/Pull/Legs, Upper/Lower, Full body e Força 5x5</li>
+                <li>Glúteos e pernas, perda de peso, funcional e HIIT, em casa</li>
+                <li>Iniciantes, 60+, mobilidade e postura, esportes e treinos rápidos</li>
+                <li>Ajuste para o aluno e envie pelo WhatsApp em um toque</li>
+              </ul>
+            </div>
+            <div class="phone">
+              <img
+                src="site/img/personal.webp"
+                alt="Biblioteca do personal no WDI Fit: boas-vindas ao professor, 211 grupos de treinos e categorias como Divisões clássicas, Hipertrofia, Força, Glúteos e pernas e Perda de peso"
                 width="390"
                 height="844"
                 loading="lazy"
@@ -1348,13 +1379,37 @@
               <div class="phone">
                 <img
                   src="site/img/quiz.webp"
-                  alt="Questionário"
+                  alt="Questionário do WDI Fit: pergunta sobre o objetivo com opções e ícones"
                   width="390"
                   height="844"
                   loading="lazy"
                 />
               </div>
-              <figcaption>Indicação de treino</figcaption>
+              <figcaption>Questionário rápido</figcaption>
+            </figure>
+            <figure>
+              <div class="phone">
+                <img
+                  src="site/img/indicacao.webp"
+                  alt="Resultado do questionário com o grupo de treinos mais indicado e os motivos"
+                  width="390"
+                  height="844"
+                  loading="lazy"
+                />
+              </div>
+              <figcaption>Treino sob medida</figcaption>
+            </figure>
+            <figure>
+              <div class="phone">
+                <img
+                  src="site/img/personal.webp"
+                  alt="Biblioteca do personal com categorias de treinos"
+                  width="390"
+                  height="844"
+                  loading="lazy"
+                />
+              </div>
+              <figcaption>Biblioteca do personal</figcaption>
             </figure>
           </div>
         </div>
@@ -1407,10 +1462,10 @@
               </p>
             </details>
             <details>
-              <summary>Quando o app chega ao meu celular?</summary>
+              <summary>Onde baixo o WDI Fit?</summary>
               <p>
-                O WDI Fit está chegando à App Store e ao Google Play. Salve esta página: assim que
-                ele for lançado, os botões abaixo levam direto para a loja.
+                Já chegou no iPhone: o WDI Fit está na App Store, grátis. A versão para Android
+                está a caminho do Google Play. Salve esta página para baixar assim que sair.
               </p>
             </details>
           </div>
@@ -1454,8 +1509,7 @@
             </a>
           </div>
           <p class="note" data-store-note>
-            O WDI Fit está chegando às lojas. Salve esta página nos favoritos para baixar assim que
-            sair.
+            Disponível na App Store para iPhone. Google Play em breve.
           </p>
         </div>
       </section>
@@ -1485,7 +1539,7 @@
       // ---------- Links das lojas: preencha quando o app for publicado ----------
       // Vazio = mostra "Em breve". Com o link, o botão leva direto para a loja.
       const STORE_LINKS = {
-        ios: '', // ex.: 'https://apps.apple.com/br/app/wdi-fit/id0000000000'
+        ios: 'https://apps.apple.com/br/app/wdi-fit-treino-e-exerc%C3%ADcios/id6845556438',
         android: '', // ex.: 'https://play.google.com/store/apps/details?id=com.wdi.fit'
       };
 
@@ -1530,7 +1584,7 @@
       });
       if (anyStore) {
         document.querySelector('[data-store-note]').textContent =
-          'Grátis. Sem cadastro. Comece a treinar em menos de 1 minuto.';
+          'Grátis no iPhone, sem cadastro. Versão Android em breve.';
       }
 
       // ---------- Vídeo: o botão grande dá o play (com som); depois ficam os controles nativos ----------
