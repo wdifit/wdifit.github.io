@@ -6,7 +6,7 @@
     <title>Seja testador do WDI Fit · Passo a passo</title>
     <meta
       name="description"
-      content="Ajude a construir o melhor app de treino: peça acesso, instale o WDI Fit pelo TestFlight no iPhone, teste e mande seu feedback. Passo a passo completo."
+      content="Vagas limitadas: teste antes de todo mundo as novidades do WDI Fit no iPhone, ajude a decidir as próximas funcionalidades e fale direto com quem faz o app. Passo a passo completo."
     />
     <link rel="canonical" href="https://wdifit.github.io/testadores/" />
     <meta name="theme-color" content="#0A1B2F" />
@@ -459,7 +459,7 @@
       }
       .email-card .body {
         padding: 14px 16px;
-        white-space: pre-line;
+        line-height: 1.7;
         color: var(--muted);
       }
       .copy-row {
@@ -547,6 +547,135 @@
         .phone .tag.left {
           left: -18px;
         }
+      }
+
+      /* ---------- Por que testar / Novidades ---------- */
+      .section {
+        padding: 72px 0;
+      }
+      .section.alt {
+        background: var(--card);
+      }
+      .section h2 {
+        font-size: clamp(1.7rem, 3.4vw, 2.4rem);
+        font-weight: 850;
+        margin: 10px 0 12px;
+      }
+      .section .intro {
+        color: var(--muted);
+        max-width: 680px;
+        margin: 0 0 32px;
+      }
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+        gap: 16px;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 22px;
+        min-width: 0;
+      }
+      .section.alt .card {
+        background: var(--bg);
+      }
+      .card .ico {
+        width: 48px;
+        height: 48px;
+        border-radius: 14px;
+        display: grid;
+        place-items: center;
+        font-size: 1.5rem;
+        background: rgba(228, 87, 46, 0.12);
+        margin-bottom: 14px;
+      }
+      .card h3 {
+        font-size: 1.12rem;
+        font-weight: 800;
+        margin: 0 0 6px;
+      }
+      .card p {
+        color: var(--muted);
+        margin: 0;
+        font-size: 0.97rem;
+      }
+      .card .ver {
+        display: inline-block;
+        font-size: 0.75rem;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: #fff;
+        background: var(--blue);
+        border-radius: 999px;
+        padding: 3px 10px;
+        margin-bottom: 10px;
+      }
+      .card .ver.new {
+        background: var(--orange);
+      }
+      .card ul {
+        margin: 10px 0 0;
+        padding-left: 18px;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+      .loop {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+        margin-top: 28px;
+        counter-reset: loop;
+      }
+      .loop div {
+        border: 1px dashed var(--line);
+        border-radius: 16px;
+        padding: 14px 16px;
+        font-weight: 700;
+        font-size: 0.95rem;
+      }
+      .loop div::before {
+        counter-increment: loop;
+        content: counter(loop) '. ';
+        color: var(--orange);
+      }
+      @media (max-width: 760px) {
+        .loop {
+          grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        }
+      }
+      .scarcity {
+        margin-top: 32px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        border-radius: var(--radius);
+        padding: 22px 24px;
+        color: #fff;
+        background:
+          radial-gradient(500px 200px at 100% 0%, rgba(255, 122, 79, 0.45), transparent 60%),
+          var(--navy);
+      }
+      .scarcity strong {
+        display: block;
+        font-size: 1.2rem;
+        margin-bottom: 4px;
+      }
+      .scarcity span {
+        color: rgba(255, 255, 255, 0.8);
+        font-size: 0.97rem;
+      }
+      .scarcity > div {
+        flex: 1 1 320px;
+        min-width: 0;
+      }
+      .pill.hot {
+        background: var(--orange);
+        border-color: var(--orange);
       }
 
       /* ---------- Dúvidas ---------- */
@@ -657,10 +786,10 @@
           <span>WDI <em>Fit</em></span>
         </a>
         <nav class="links" aria-label="Passos">
+          <a href="#por-que">Por que testar</a>
+          <a href="#novidades">Novidades</a>
           <a href="#pedir-acesso">Pedir acesso</a>
           <a href="#testflight">TestFlight</a>
-          <a href="#convite">Convite</a>
-          <a href="#testar">Testar</a>
           <a href="#feedback">Feedback</a>
         </nav>
         <a class="btn btn-primary btn-sm" href="#pedir-acesso">Quero testar</a>
@@ -676,17 +805,22 @@
               <span class="pill">🧪 Programa de testes</span>
               <span class="pill">📱 iPhone</span>
               <span class="pill">✅ Grátis</span>
+              <span class="pill hot">🎟️ Vagas limitadas</span>
             </div>
             <h1>Teste o WDI Fit <em>antes de todo mundo</em> e ajude a criar o app.</h1>
             <p class="lead">
-              Estamos convidando um grupo pequeno para usar o app, treinar com ele de verdade e
-              dizer o que melhorar. São 5 passos simples, e você fala direto com quem faz o app.
+              Estamos convidando um grupo pequeno para usar as novidades antes de chegarem à App
+              Store, treinar com elas de verdade e ajudar a decidir o que vem a seguir. São 5 passos
+              simples, e você fala direto com quem faz o app.
             </p>
             <div class="cta-row">
               <a class="btn btn-primary" href="#pedir-acesso">✉️ Pedir meu acesso</a>
               <a class="btn btn-ghost" href="#como-funciona">Ver o passo a passo</a>
             </div>
-            <p class="trust">Leva uns 5 minutos para começar. Você sai quando quiser.</p>
+            <p class="trust">
+              Vagas limitadas a cada rodada de testes. Leva uns 5 minutos para começar e você sai
+              quando quiser.
+            </p>
           </div>
 
           <!-- Ilustração: convite chegando no celular -->
@@ -798,6 +932,136 @@
         </div>
       </section>
 
+      <!-- ---------- Por que ser testador ---------- -->
+      <section class="section" id="por-que">
+        <div class="wrap">
+          <span class="eyebrow">Por que ser testador</span>
+          <h2>Seu treino ajuda a construir o app</h2>
+          <p class="intro">
+            O WDI Fit está crescendo rápido, e cada versão nasce do que os testadores contam. Ao
+            entrar no programa, você não só usa o app: você ajuda a decidir para onde ele vai.
+          </p>
+          <div class="cards">
+            <div class="card reveal">
+              <div class="ico">🚀</div>
+              <h3>Acesso antecipado</h3>
+              <p>
+                Use as funcionalidades novas antes de todo mundo, assim que ficam prontas, sem
+                esperar a App Store.
+              </p>
+            </div>
+            <div class="card reveal">
+              <div class="ico">🗳️</div>
+              <h3>Sua opinião vira funcionalidade</h3>
+              <p>
+                Sugestões dos testadores entram na fila das próximas versões. Muito do que existe
+                hoje no app veio de pedidos assim.
+              </p>
+            </div>
+            <div class="card reveal">
+              <div class="ico">💬</div>
+              <h3>Contato direto com quem faz</h3>
+              <p>
+                Sem robô e sem central de atendimento: seu feedback chega direto em quem desenvolve
+                o WDI Fit.
+              </p>
+            </div>
+            <div class="card reveal">
+              <div class="ico">🔒</div>
+              <h3>Grátis e sem conta</h3>
+              <p>
+                Não precisa pagar nem criar login. Seus treinos e seu perfil ficam salvos só no seu
+                iPhone.
+              </p>
+            </div>
+          </div>
+          <div class="loop" aria-label="Como seu feedback vira melhoria">
+            <div>Você treina com o app</div>
+            <div>Conta o que achou</div>
+            <div>A gente ajusta</div>
+            <div>Chega na próxima versão</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------- Novidades ---------- -->
+      <section class="section alt" id="novidades">
+        <div class="wrap">
+          <span class="eyebrow">O que você vai testar</span>
+          <h2>As funcionalidades mais recentes</h2>
+          <p class="intro">
+            Estas são as novidades das últimas versões. Como testador, você recebe cada uma delas
+            primeiro e pode dizer o que funciona e o que ainda falta.
+          </p>
+          <div class="cards">
+            <div class="card reveal">
+              <span class="ver new">Novo · 1.0.6</span>
+              <h3>📚 Biblioteca para personal trainers</h3>
+              <p>
+                Mais de 200 grupos de treinos prontos para adaptar e enviar aos alunos, por
+                categoria e nível:
+              </p>
+              <ul>
+                <li>ABC, ABCD, PPL, Upper/Lower e Full body</li>
+                <li>Força 5x5, glúteos e pernas, emagrecimento</li>
+                <li>Funcional, em casa, 60+, mobilidade e esportes</li>
+              </ul>
+            </div>
+            <div class="card reveal">
+              <span class="ver new">Novo · 1.0.6</span>
+              <h3>📤 Receba treinos direto no app</h3>
+              <p>
+                Recebeu o arquivo de treinos do seu personal pelo WhatsApp ou e-mail? Toque em
+                compartilhar, escolha o WDI Fit e o treino já é importado.
+              </p>
+            </div>
+            <div class="card reveal">
+              <span class="ver">1.0.5</span>
+              <h3>👤 Perfil novo, com sua foto</h3>
+              <p>
+                Foto redonda, nome e apelido no topo, seções que abrem para editar e escolhas sem
+                rolagem para os lados. A foto fica só no seu iPhone.
+              </p>
+            </div>
+            <div class="card reveal">
+              <span class="ver">1.0.4</span>
+              <h3>📊 Progresso das séries no treino</h3>
+              <p>
+                Porcentagem das séries feitas em cada exercício e um ícone de sono nos dias de
+                descanso da semana.
+              </p>
+            </div>
+            <div class="card reveal">
+              <span class="ver">Recente</span>
+              <h3>⏱️ Player de treino completo</h3>
+              <p>
+                Séries, descanso e tempo total do treino, com favoritos, clonar grupos e o app em
+                português, inglês e espanhol.
+              </p>
+            </div>
+            <div class="card reveal">
+              <span class="ver">Sempre</span>
+              <h3>🏋️ 963 exercícios com animação</h3>
+              <p>
+                Busca e filtros por grupo muscular, músculo e equipamento, e grupos de treinos para
+                casa e academia.
+              </p>
+            </div>
+          </div>
+          <div class="scarcity">
+            <div>
+              <strong>🎟️ As vagas são limitadas</strong>
+              <span>
+                Liberamos poucas vagas por rodada para conseguir acompanhar cada feedback de perto.
+                Os pedidos são atendidos por ordem de chegada; quando as vagas acabam, os próximos
+                pedidos entram na lista da rodada seguinte.
+              </span>
+            </div>
+            <a class="btn btn-primary" href="#pedir-acesso">Garantir minha vaga</a>
+          </div>
+        </div>
+      </section>
+
       <!-- ---------- Resumo dos passos ---------- -->
       <nav class="timeline" id="como-funciona" aria-label="Passo a passo">
         <div class="wrap">
@@ -828,7 +1092,8 @@
             <span class="step-tag"><b>1</b> Peça acesso</span>
             <h2>Mande um e-mail pedindo para testar</h2>
             <p>
-              O acesso é liberado por convite. Envie a solicitação para
+              O acesso é liberado por convite, e as vagas de cada rodada são limitadas. Envie a
+              solicitação para
               <strong><a href="mailto:wdifitbr@gmail.com">wdifitbr@gmail.com</a></strong> com estas
               informações:
             </p>
@@ -842,8 +1107,11 @@
               <div class="row"><span>Para</span> wdifitbr@gmail.com</div>
               <div class="row"><span>Assunto</span> Quero testar o WDI Fit</div>
               <div class="body" id="modelo-email">
-                Olá! Quero ser testador(a) do WDI Fit. Nome: E-mail do Apple ID: iPhone e versão do
-                iOS: Como treino:
+                <span>Olá! Quero ser testador(a) do WDI Fit.</span><br />
+                <span>Nome:</span><br />
+                <span>E-mail do Apple ID:</span><br />
+                <span>iPhone e versão do iOS:</span><br />
+                <span>Como treino (casa, academia, personal ou aluno):</span>
               </div>
             </div>
             <div class="copy-row">
@@ -1147,6 +1415,8 @@
               O melhor teste é o uso real. Use no seu treino e, se puder, passe por este roteiro:
             </p>
             <ul class="checklist">
+              <li>Personal: abra a biblioteca, escolha um grupo e envie para um aluno</li>
+              <li>Receba um arquivo de treinos pelo WhatsApp e importe no WDI Fit</li>
               <li>Responda o questionário e escolha um grupo de treinos</li>
               <li>Faça um treino completo com o player: séries, descanso e tempo total</li>
               <li>Procure exercícios, use os filtros e favorite os que gostar</li>
@@ -1296,6 +1566,13 @@
           <span class="eyebrow">Dúvidas</span>
           <h2>Perguntas de quem vai testar</h2>
           <details>
+            <summary>Quantas vagas existem?</summary>
+            <p>
+              Poucas por rodada, para que cada testador seja acompanhado de perto. Se as vagas da
+              rodada atual acabarem, seu pedido fica guardado e você é chamado na próxima.
+            </p>
+          </details>
+          <details>
             <summary>Preciso pagar alguma coisa?</summary>
             <p>Não. O TestFlight e o WDI Fit são gratuitos.</p>
           </details>
@@ -1342,7 +1619,8 @@
         <div class="wrap">
           <h2>Bora construir o melhor app de treino juntos? 💪</h2>
           <p>
-            Peça seu acesso agora. Cada sugestão dos testadores vira melhoria nas próximas versões.
+            As vagas são limitadas: peça seu acesso agora. Cada sugestão dos testadores vira
+            melhoria nas próximas versões.
           </p>
           <div class="cta-row">
             <a class="btn btn-primary" href="#pedir-acesso">✉️ Pedir meu acesso</a>
@@ -1370,7 +1648,13 @@
       var EMAIL = 'wdifitbr@gmail.com';
       var SUBJECT = 'Quero testar o WDI Fit';
       var modelo = document.getElementById('modelo-email');
-      var corpo = modelo ? modelo.textContent : '';
+      var corpo = modelo
+        ? Array.prototype.map
+            .call(modelo.querySelectorAll('span'), function (el) {
+              return el.textContent.trim();
+            })
+            .join('\n')
+        : '';
       var mailto = document.getElementById('mailto');
       if (mailto) {
         mailto.href =
