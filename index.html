@@ -6,7 +6,7 @@
     <title>WDI Fit · Seu treino do dia pronto, em casa ou na academia</title>
     <meta
       name="description"
-      content="WDI Fit monta o seu treino do dia: 963 exercícios com animação, 24 grupos de treinos prontos e um player que conta séries e descansos por você. Grátis e sem cadastro."
+      content="WDI Fit monta o seu treino do dia, conta séries e descansos por você e mostra a sua evolução: carga, recordes e gráficos. 963 exercícios com animação e modo para personal. Grátis e sem cadastro."
     />
     <link rel="canonical" href="https://wdifit.github.io/" />
     <meta name="theme-color" content="#0A1B2F" />
@@ -20,7 +20,7 @@
     <meta property="og:title" content="WDI Fit · Seu treino do dia pronto em 1 minuto" />
     <meta
       property="og:description"
-      content="963 exercícios com animação, treinos prontos para casa e academia e um player que conta tudo por você. Grátis e sem cadastro."
+      content="Treino do dia pronto, player que conta tudo por você, evolução com carga e recordes e 963 exercícios com animação. Grátis e sem cadastro."
     />
     <meta property="og:url" content="https://wdifit.github.io/" />
     <meta
@@ -979,6 +979,7 @@
         <nav class="links" aria-label="Seções">
           <a href="#video">Vídeo</a>
           <a href="#como-funciona">Como funciona</a>
+          <a href="#evolucao">Evolução</a>
           <a href="#recursos">Recursos</a>
           <a href="#duvidas">Dúvidas</a>
         </nav>
@@ -999,8 +1000,9 @@
             </div>
             <h1>Abra o app, aperte o play e <em>treine</em>. O resto é com a gente.</h1>
             <p class="lead">
-              O WDI Fit monta o seu treino do dia, mostra como fazer cada exercício e conta séries e
-              descansos por você. Chega de chegar na academia sem saber o que fazer.
+              O WDI Fit monta o seu treino do dia, mostra como fazer cada exercício, conta séries e
+              descansos por você e mostra a sua evolução. Chega de chegar na academia sem saber o
+              que fazer.
             </p>
             <div class="cta-row">
               <a class="btn btn-primary" href="#baixar" data-cta="hero"
@@ -1021,7 +1023,7 @@
               />
             </div>
             <div class="chip chip-1"><b>963</b> exercícios com animação</div>
-            <div class="chip chip-2">⏱ Treino completo: <b>37 min</b></div>
+            <div class="chip chip-2">🏆 <b>Novo recorde!</b> 18 kg × 12</div>
           </div>
         </div>
       </section>
@@ -1031,7 +1033,7 @@
         <div class="wrap">
           <div class="stat"><b>963</b><span>exercícios com animação</span></div>
           <div class="stat"><b>24</b><span>grupos de treinos prontos</span></div>
-          <div class="stat"><b>3</b><span>formatos de execução</span></div>
+          <div class="stat"><b>211</b><span>treinos prontos para o personal</span></div>
           <div class="stat"><b>0</b><span>cadastros e senhas</span></div>
         </div>
       </section>
@@ -1064,7 +1066,7 @@
             ></video>
             <button class="video-play" type="button" aria-label="Assistir ao vídeo do WDI Fit">
               <span aria-hidden="true">▶</span>
-              <small>Assistir · 55 s com som</small>
+              <small>Assistir · 1 min com som</small>
             </button>
           </div>
         </div>
@@ -1194,12 +1196,63 @@
                 <li><b>Descanso automático:</b> você conclui a série e o app cuida do descanso</li>
                 <li><b>Manual:</b> você no controle de cada passo</li>
                 <li>Tempo total do treino e quanto falta, sempre à vista</li>
+                <li><b>Som e vibração</b> no fim do descanso, com aviso até com a tela bloqueada</li>
               </ul>
             </div>
             <div class="phone">
               <img
                 src="site/img/player.webp"
                 alt="Player no formato Automático mostrando o tempo total do treino"
+                width="390"
+                height="844"
+                loading="lazy"
+              />
+            </div>
+          </div>
+
+          <div class="feature flip reveal" id="evolucao">
+            <div class="feature-text">
+              <span class="eyebrow">Novo · Carga e recordes</span>
+              <h2>Anote a carga e bata seus recordes</h2>
+              <p>
+                Em cada série, ajuste o peso e as repetições com um toque. Na próxima vez, o app já sugere o que você usou e comemora quando você supera a sua melhor marca.
+              </p>
+              <ul class="checks">
+                <li>Carga e repetições de cada série, com o que você fez da última vez</li>
+                <li>Recorde de carga com o 1RM estimado</li>
+                <li>Flexão, barra e outros com o peso do corpo: recorde de repetições</li>
+                <li><b>Esteira, bike e elíptico:</b> tempo, distância e velocidade ou nível, com o seu ritmo</li>
+              </ul>
+            </div>
+            <div class="phone">
+              <img
+                src="site/img/recorde.webp"
+                alt="Player do WDI Fit com a mensagem Novo recorde! 18 kg × 12, a carga e as repetições da série e o que foi feito na última vez"
+                width="390"
+                height="844"
+                loading="lazy"
+              />
+            </div>
+          </div>
+
+          <div class="feature reveal">
+            <div class="feature-text">
+              <span class="eyebrow">Novo · Evolução</span>
+              <h2>Veja a sua evolução, semana a semana</h2>
+              <p>
+                A aba Progresso mostra se você está treinando com constância e quanto evoluiu em cada exercício.
+              </p>
+              <ul class="checks">
+                <li>Semanas seguidas treinando, treinos na semana e recordes batidos</li>
+                <li>Gráfico de cada exercício, em kg, repetições, km ou minutos</li>
+                <li>Minutos de cardio e volume de treino por semana</li>
+                <li><b>Lembrete de treino</b> nos dias e no horário que você escolher</li>
+              </ul>
+            </div>
+            <div class="phone">
+              <img
+                src="site/img/evolucao.webp"
+                alt="Aba Progresso do WDI Fit com semanas seguidas treinando, treinos nesta semana, dias de treino, recordes batidos e o gráfico de treinos por semana"
                 width="390"
                 height="844"
                 loading="lazy"
@@ -1261,9 +1314,34 @@
             </div>
           </div>
 
-          <div class="feature flip reveal" id="personal">
+          <div class="feature flip reveal">
             <div class="feature-text">
-              <span class="eyebrow">Novo · Para personal trainers</span>
+              <span class="eyebrow">Modos de uso</span>
+              <h2>Comum, atleta ou personal: o app se adapta a você</h2>
+              <p>
+                No perfil, diga como você vai usar o WDI Fit e o app mostra o que faz sentido para você.
+              </p>
+              <ul class="checks">
+                <li><b>Uso comum:</b> treinos para manter a saúde e a disposição</li>
+                <li><b>Atleta:</b> treinos mais exigentes e o acompanhamento da evolução</li>
+                <li><b>Personal:</b> a aba de treinos vira uma biblioteca para os seus alunos</li>
+                <li>Dá para trocar quando quiser</li>
+              </ul>
+            </div>
+            <div class="phone">
+              <img
+                src="site/img/modos.webp"
+                alt="Perfil do WDI Fit com a escolha de como usar o app: Uso comum, Sou atleta e Sou personal"
+                width="390"
+                height="844"
+                loading="lazy"
+              />
+            </div>
+          </div>
+
+          <div class="feature reveal" id="personal">
+            <div class="feature-text">
+              <span class="eyebrow">Para personal trainers</span>
               <h2>Mais de 200 treinos prontos para enviar aos seus alunos</h2>
               <p>
                 Marque “Sou personal” no perfil e a aba de treinos vira a sua biblioteca: 211 grupos
@@ -1286,6 +1364,31 @@
               />
             </div>
           </div>
+
+          <div class="feature flip reveal">
+            <div class="feature-text">
+              <span class="eyebrow">Para personal trainers</span>
+              <h2>Avalie o aluno e saiba a hora de renovar o treino</h2>
+              <p>
+                Uma avaliação rápida indica o grupo de treinos para cada aluno, e o app avisa quando o período combinado está acabando.
+              </p>
+              <ul class="checks">
+                <li>Anamnese e PAR-Q em 2 minutos, com a indicação do grupo de treinos</li>
+                <li>Ficha de cada aluno com o grupo atual, o período e o histórico</li>
+                <li>Envio do treino pelo WhatsApp em um toque</li>
+                <li>Aviso dos grupos de treinos perto do fim</li>
+              </ul>
+            </div>
+            <div class="phone">
+              <img
+                src="site/img/alunos.webp"
+                alt="Tela Meus alunos do WDI Fit com o aviso de 2 grupos perto do fim e a lista de alunos avaliados"
+                width="390"
+                height="844"
+                loading="lazy"
+              />
+            </div>
+          </div>
         </div>
       </section>
 
@@ -1297,7 +1400,7 @@
             <div>
               <h2>Seus treinos são só seus</h2>
               <p>
-                Não tem cadastro, login nem senha. Treinos, histórico e favoritos ficam salvos no
+                Não tem cadastro, login nem senha. Treinos, cargas, recordes, histórico e favoritos ficam salvos no
                 seu celular, e não em um servidor nosso.
                 <a href="privacidade/">Leia a política de privacidade</a>.
               </p>
@@ -1338,6 +1441,66 @@
                 />
               </div>
               <figcaption>Player com cronômetro</figcaption>
+            </figure>
+            <figure>
+              <div class="phone">
+                <img
+                  src="site/img/recorde.webp"
+                  alt="Carga da série e novo recorde"
+                  width="390"
+                  height="844"
+                  loading="lazy"
+                />
+              </div>
+              <figcaption>Carga e recordes</figcaption>
+            </figure>
+            <figure>
+              <div class="phone">
+                <img
+                  src="site/img/cardio.webp"
+                  alt="Esteira com tempo, distância e velocidade"
+                  width="390"
+                  height="844"
+                  loading="lazy"
+                />
+              </div>
+              <figcaption>Esteira e bike</figcaption>
+            </figure>
+            <figure>
+              <div class="phone">
+                <img
+                  src="site/img/evolucao.webp"
+                  alt="Aba Progresso com a evolução"
+                  width="390"
+                  height="844"
+                  loading="lazy"
+                />
+              </div>
+              <figcaption>Sua evolução</figcaption>
+            </figure>
+            <figure>
+              <div class="phone">
+                <img
+                  src="site/img/grafico.webp"
+                  alt="Gráfico da evolução de um exercício"
+                  width="390"
+                  height="844"
+                  loading="lazy"
+                />
+              </div>
+              <figcaption>Gráfico por exercício</figcaption>
+            </figure>
+            <figure>
+              <div class="phone">
+                <img
+                  src="site/img/lembrete.webp"
+                  alt="Lembrete de treino com dias e horário"
+                  width="390"
+                  height="844"
+                  loading="lazy"
+                />
+              </div>
+              <figcaption>Lembrete de treino</figcaption>
             </figure>
             <figure>
               <div class="phone">
@@ -1411,6 +1574,42 @@
               </div>
               <figcaption>Biblioteca do personal</figcaption>
             </figure>
+            <figure>
+              <div class="phone">
+                <img
+                  src="site/img/modos.webp"
+                  alt="Escolha do modo de uso: comum, atleta ou personal"
+                  width="390"
+                  height="844"
+                  loading="lazy"
+                />
+              </div>
+              <figcaption>Modos de uso</figcaption>
+            </figure>
+            <figure>
+              <div class="phone">
+                <img
+                  src="site/img/avaliacao.webp"
+                  alt="Resultado da avaliação do aluno com o treino indicado"
+                  width="390"
+                  height="844"
+                  loading="lazy"
+                />
+              </div>
+              <figcaption>Avaliação do aluno</figcaption>
+            </figure>
+            <figure>
+              <div class="phone">
+                <img
+                  src="site/img/alunos.webp"
+                  alt="Lista de alunos com os avisos de renovação"
+                  width="390"
+                  height="844"
+                  loading="lazy"
+                />
+              </div>
+              <figcaption>Meus alunos</figcaption>
+            </figure>
           </div>
         </div>
       </section>
@@ -1437,7 +1636,8 @@
               <summary>Serve para quem nunca treinou?</summary>
               <p>
                 Sim. Há treinos do nível fácil ao avançado, e cada exercício tem animação e passo a
-                passo. O questionário ajuda a escolher o treino certo para começar.
+                passo. O questionário ajuda a escolher um treino para começar. Se puder, comece com
+                a orientação de um profissional de educação física.
               </p>
             </details>
             <details>
@@ -1459,6 +1659,24 @@
               <p>
                 Pode. Crie um grupo do zero ou clone um pronto e ajuste exercícios, séries,
                 repetições, tempo de execução e descanso.
+              </p>
+            </details>
+            <details>
+              <summary>Como acompanho a minha evolução?</summary>
+              <p>
+                No treino, anote a carga e as repetições de cada série (ou o tempo, a distância e a
+                velocidade na esteira e na bike). A aba Progresso mostra as semanas seguidas
+                treinando, os recordes e o gráfico de cada exercício.
+              </p>
+            </details>
+            <details>
+              <summary>O WDI Fit substitui um personal trainer?</summary>
+              <p>
+                Não. O WDI Fit é uma ferramenta para ajudar no dia a dia do treino: organiza, conta
+                as séries e mostra a sua evolução. Ele não substitui o acompanhamento de um
+                personal trainer ou de um profissional de educação física, que avalia você, corrige
+                a execução e ajusta o treino com segurança. Para o personal, o app é um apoio no
+                acompanhamento dos alunos.
               </p>
             </details>
             <details>
