@@ -165,6 +165,60 @@
         cursor: pointer;
       }
 
+      /* ---------- Aviso do Android (parecido com o que o Safari mostra no iPhone) ---------- */
+      .android-notice {
+        display: none;
+        position: relative;
+        z-index: 30;
+        background: var(--card);
+        color: var(--text);
+        border-bottom: 1px solid var(--line);
+      }
+      .is-android .android-notice {
+        display: block;
+      }
+      .android-notice .wrap {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 14px 10px 4px;
+      }
+      .android-notice button {
+        flex-shrink: 0;
+        width: 40px;
+        height: 48px;
+        border: 0;
+        background: none;
+        color: var(--muted);
+        font-size: 22px;
+        line-height: 1;
+        cursor: pointer;
+      }
+      .android-notice img {
+        width: 52px;
+        height: 52px;
+        border-radius: 12px;
+        flex-shrink: 0;
+      }
+      .android-notice p {
+        flex: 1;
+        min-width: 0;
+        margin: 0;
+        font-size: 0.82rem;
+        line-height: 1.35;
+        color: var(--muted);
+      }
+      .android-notice strong {
+        display: block;
+        font-size: 1rem;
+        color: var(--text);
+      }
+      .android-notice .btn {
+        flex-shrink: 0;
+        min-height: 44px;
+        background: #cf4720;
+      }
+
       /* ---------- Topo ---------- */
       header.top {
         position: sticky;
@@ -966,7 +1020,20 @@
           <strong>O WDI Fit já está na App Store 🎉</strong>
           <a href="https://apps.apple.com/br/app/wdi-fit-treino-e-exerc%C3%ADcios/id6845556438" rel="noopener">Baixe grátis no seu iPhone</a>
         </p>
-        <button type="button" aria-label="Fechar aviso" data-close-ios>×</button>
+        <button type="button" aria-label="Fechar aviso">×</button>
+      </div>
+    </aside>
+
+    <!-- Só aparece no Android (o script abaixo liga a classe is-android) -->
+    <aside class="android-notice" aria-label="WDI Fit para Android">
+      <div class="wrap">
+        <button type="button" aria-label="Fechar aviso">×</button>
+        <img src="site/img/apple-touch-icon.png" alt="" width="52" height="52" />
+        <p>
+          <strong>WDI Fit</strong>
+          Teste fechado<br />Grátis no Android
+        </p>
+        <a class="btn btn-primary btn-sm" href="android/">Instalar</a>
       </div>
     </aside>
 
@@ -1682,8 +1749,8 @@
             <details>
               <summary>Onde baixo o WDI Fit?</summary>
               <p>
-                Já chegou no iPhone: o WDI Fit está na App Store, grátis. A versão para Android
-                está a caminho do Google Play. Salve esta página para baixar assim que sair.
+                No iPhone, o WDI Fit está na App Store, grátis. No Android, ele está em teste
+                fechado no Google Play: <a href="android/">veja como pedir seu acesso</a>.
               </p>
             </details>
           </div>
@@ -1723,11 +1790,11 @@
                 <path fill="#ea4335" d="M3.6 22.2 13.5 12l3.5 3.6-12.2 6.6c-.4.2-.9.2-1.2 0z" />
               </svg>
               <span><small>Disponível no</small><strong>Google Play</strong></span>
-              <span class="soon">Em breve</span>
+              <span class="soon beta">Teste fechado</span>
             </a>
           </div>
           <p class="note" data-store-note>
-            Disponível na App Store para iPhone. Google Play em breve.
+            Disponível na App Store para iPhone. No Android, em teste fechado.
           </p>
         </div>
       </section>
@@ -1758,36 +1825,42 @@
       // Vazio = mostra "Em breve". Com o link, o botão leva direto para a loja.
       const STORE_LINKS = {
         ios: 'https://apps.apple.com/br/app/wdi-fit-treino-e-exerc%C3%ADcios/id6845556438',
-        android: '', // ex.: 'https://play.google.com/store/apps/details?id=com.wdi.fit'
+        // Teste fechado: leva à página que explica o cadastro. Quando o app abrir para todos, troque
+        // por 'https://play.google.com/store/apps/details?id=com.wdi.fit' e tire o selo "Teste fechado"
+        android: 'android/',
       };
 
       document.body.classList.remove('no-js');
 
       // ---------- Sistema do aparelho ----------
       // iPadOS se apresenta como Mac: o toque (maxTouchPoints) diferencia.
-      // Para testar no computador: ?ios=1
+      // Para testar no computador: ?ios=1 ou ?android=1
       const ua = navigator.userAgent;
       const params = new URLSearchParams(location.search);
       const isIOS =
         params.get('ios') === '1' ||
         /iPhone|iPad|iPod/i.test(ua) ||
         (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
-      const isAndroid = !isIOS && /Android/i.test(ua);
+      const isAndroid = !isIOS && (params.get('android') === '1' || /Android/i.test(ua));
       if (isIOS) document.body.classList.add('is-ios');
       if (isAndroid) document.body.classList.add('is-android');
 
-      // Aviso do iPhone: some ao fechar (nesta visita)
-      const NOTICE_KEY = 'wdi-ios-notice-closed';
-      const notice = document.querySelector('.ios-notice');
-      try {
-        if (isIOS && sessionStorage.getItem(NOTICE_KEY)) notice.style.display = 'none';
-      } catch {}
-      document.querySelector('[data-close-ios]').addEventListener('click', () => {
-        notice.style.display = 'none';
+      // Avisos do iPhone e do Android: somem ao fechar (nesta visita)
+      const setupNotice = (system) => {
+        const key = `wdi-${system}-notice-closed`;
+        const notice = document.querySelector(`.${system}-notice`);
         try {
-          sessionStorage.setItem(NOTICE_KEY, '1');
+          if (sessionStorage.getItem(key)) notice.style.display = 'none';
         } catch {}
-      });
+        notice.querySelector('button').addEventListener('click', () => {
+          notice.style.display = 'none';
+          try {
+            sessionStorage.setItem(key, '1');
+          } catch {}
+        });
+      };
+      setupNotice('ios');
+      setupNotice('android');
 
       // ---------- Botões das lojas ----------
       let anyStore = false;
@@ -1798,11 +1871,11 @@
         el.href = url;
         el.removeAttribute('aria-disabled');
         el.removeAttribute('role');
-        el.querySelector('.soon')?.remove();
+        el.querySelector('.soon:not(.beta)')?.remove();
       });
       if (anyStore) {
         document.querySelector('[data-store-note]').textContent =
-          'Grátis no iPhone, sem cadastro. Versão Android em breve.';
+          'Grátis no iPhone. No Android, em teste fechado: peça seu acesso por e-mail.';
       }
 
       // ---------- Vídeo: o botão grande dá o play (com som); depois ficam os controles nativos ----------
