@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>WDI Fit no Android · Teste fechado na Play Store</title>
+    <meta
+      name="description"
+      content="O WDI Fit está em teste fechado na Play Store. Envie o e-mail da sua conta Google para wdifitbr@gmail.com e libere o app no seu Android."
+    />
+    <link rel="canonical" href="https://wdifit.github.io/android/" />
+    <meta name="theme-color" content="#0A1B2F" />
+    <link rel="icon" type="image/png" href="../site/img/favicon.png" />
+    <link rel="apple-touch-icon" href="../site/img/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="WDI Fit" />
+    <meta property="og:title" content="WDI Fit no Android: teste fechado" />
+    <meta
+      property="og:description"
+      content="Para baixar na Play Store, primeiro envie o e-mail da sua conta Google para wdifitbr@gmail.com."
+    />
+    <meta property="og:url" content="https://wdifit.github.io/android/" />
+    <meta property="og:image" content="https://wdifit.github.io/site/img/player.webp" />
+
+    <style>
+      :root {
+        --navy: #0a1b2f;
+        --orange: #e4572e;
+        --orange-text: #b93c17;
+        --orange-2: #ff7a4f;
+        --bg: #f6f7fb;
+        --card: #ffffff;
+        --text: #14161f;
+        --muted: #5b6070;
+        --line: #e2e4ec;
+        --warn-bg: #fff4e0;
+        --warn-line: #f0a92e;
+        color-scheme: light dark;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --orange-text: #ff7a4f;
+          --bg: #0e0f14;
+          --card: #181a22;
+          --text: #f2f3f7;
+          --muted: #a5aabb;
+          --line: #2a2d38;
+          --warn-bg: #2b2113;
+          --warn-line: #b87c1a;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font:
+          17px/1.6 -apple-system,
+          BlinkMacSystemFont,
+          'Segoe UI',
+          Roboto,
+          Helvetica,
+          Arial,
+          sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      a {
+        color: var(--orange-text);
+        overflow-wrap: anywhere;
+      }
+      h1,
+      h2 {
+        line-height: 1.15;
+        letter-spacing: -0.02em;
+        margin: 0;
+      }
+      p {
+        margin: 0;
+      }
+      .wrap {
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      header {
+        background: var(--navy);
+        color: #fff;
+        padding: 20px 0 88px;
+      }
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 800;
+        font-size: 1.2rem;
+        color: #fff;
+        text-decoration: none;
+      }
+      .brand em {
+        font-style: normal;
+        color: var(--orange-2);
+      }
+      header h1 {
+        font-size: clamp(1.9rem, 6.5vw, 2.8rem);
+        font-weight: 850;
+        margin: 36px 0 14px;
+        text-wrap: balance;
+      }
+      header p {
+        color: rgba(255, 255, 255, 0.84);
+        font-size: 1.1rem;
+        max-width: 560px;
+      }
+
+      /* Atenção: a informação principal da página */
+      .warn {
+        margin-top: -56px;
+        background: var(--warn-bg);
+        border: 2px solid var(--warn-line);
+        border-radius: 20px;
+        padding: 24px;
+        display: grid;
+        gap: 14px;
+      }
+      .warn h2 {
+        font-size: 1.4rem;
+      }
+      .store-link {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 12px 14px;
+        font-weight: 600;
+      }
+
+      .steps {
+        list-style: none;
+        margin: 48px 0;
+        padding: 0;
+        counter-reset: passo;
+        display: grid;
+        gap: 36px;
+      }
+      .steps > li {
+        counter-increment: passo;
+        display: grid;
+        grid-template-columns: 40px minmax(0, 1fr);
+        gap: 16px;
+      }
+      .steps > li::before {
+        content: counter(passo);
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: var(--navy);
+        color: #fff;
+        font-weight: 800;
+      }
+      @media (prefers-color-scheme: dark) {
+        .steps > li::before {
+          background: #24456f;
+        }
+      }
+      .steps h2 {
+        font-size: 1.3rem;
+        margin: 6px 0 8px;
+      }
+      .steps p {
+        color: var(--muted);
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 52px;
+        margin-top: 16px;
+        padding: 10px 24px;
+        border-radius: 14px;
+        font-weight: 700;
+        text-align: center;
+        text-decoration: none;
+        background: #cf4720;
+        color: #fff;
+      }
+      .btn.second {
+        background: transparent;
+        color: var(--text);
+        border: 1.5px solid var(--muted);
+      }
+      .btn:hover {
+        filter: brightness(1.08);
+      }
+      a:focus-visible {
+        outline: 3px solid var(--orange-2);
+        outline-offset: 3px;
+      }
+      @media (max-width: 480px) {
+        .btn {
+          width: 100%;
+        }
+      }
+
+      footer {
+        border-top: 1px solid var(--line);
+        padding: 28px 0 40px;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+      footer p + p {
+        margin-top: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <a class="brand" href="../" aria-label="WDI Fit, página inicial">
+          <img src="../site/img/logo.webp" alt="" width="40" height="40" />
+          <span>WDI <em>Fit</em></span>
+        </a>
+        <h1>O WDI Fit para Android está em teste fechado</h1>
+        <p>
+          O app já está na Play Store, mas por enquanto só aparece para quem tem o e‑mail cadastrado
+          no teste.
+        </p>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="warn" aria-labelledby="atencao">
+        <h2 id="atencao">⚠️ Atenção</h2>
+        <p>O link do app na Play Store é este:</p>
+        <p class="store-link">
+          <a href="https://play.google.com/store/apps/details?id=com.wdi.fit"
+            >https://play.google.com/store/apps/details?id=com.wdi.fit</a
+          >
+        </p>
+        <p>
+          <strong>Ele só funciona depois do cadastro.</strong> Para o app aparecer para você, envie um
+          e‑mail para <a href="mailto:wdifitbr@gmail.com"><strong>wdifitbr@gmail.com</strong></a>.
+          Depois de cadastrado, pode levar <strong>até 1 hora</strong> para o app ser liberado para
+          baixar.
+        </p>
+      </section>
+
+      <ol class="steps">
+        <li>
+          <div>
+            <h2>Peça o seu cadastro</h2>
+            <p>
+              Escreva para wdifitbr@gmail.com e informe o <strong>e‑mail da conta Google</strong> que
+              você usa na Play Store do seu celular. Ele é usado para cadastrar você no teste.
+            </p>
+            <a
+              class="btn"
+              href="mailto:wdifitbr@gmail.com?subject=Quero%20testar%20o%20WDI%20Fit%20no%20Android&amp;body=Ol%C3%A1!%20Quero%20participar%20do%20teste%20do%20WDI%20Fit%20no%20Android.%0D%0A%0D%0AMeu%20nome%3A%20%0D%0AE-mail%20da%20minha%20conta%20Google%20(Play%20Store)%3A%20%0D%0AModelo%20do%20celular%3A%20"
+              >Enviar e‑mail</a
+            >
+          </div>
+        </li>
+        <li>
+          <div>
+            <h2>Aguarde a liberação</h2>
+            <p>
+              Você recebe uma resposta quando o cadastro for feito. A partir daí, a Play Store pode
+              levar até 1 hora para liberar o app.
+            </p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h2>Baixe o app</h2>
+            <p>
+              Abra o link no celular, com a mesma conta Google que você informou. Se a página não for
+              encontrada, espere mais um pouco e confira qual conta está ativa na Play Store.
+            </p>
+            <a class="btn second" href="https://play.google.com/store/apps/details?id=com.wdi.fit"
+              >Abrir na Play Store</a
+            >
+          </div>
+        </li>
+      </ol>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <p>
+          Usa iPhone? O WDI Fit já está disponível para todos na
+          <a href="https://apps.apple.com/app/id6845556438">App Store</a>.
+        </p>
+        <p>
+          <a href="../suporte/">Suporte</a> · <a href="../privacidade/">Privacidade</a> · © 2026 WDI
+          Fit
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>
