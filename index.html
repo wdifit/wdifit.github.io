@@ -855,6 +855,51 @@
         color: var(--muted);
       }
 
+      /* Instagram: quadro oficial do perfil, com os 6 últimos posts (atualiza sozinho) */
+      .insta {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 540px);
+        gap: 48px;
+        align-items: center;
+      }
+      .insta h2 {
+        font-size: clamp(1.7rem, 3.4vw, 2.4rem);
+        margin: 10px 0 12px;
+      }
+      .insta p {
+        color: var(--muted);
+        margin: 0 0 24px;
+      }
+      .insta-frame {
+        container-type: inline-size;
+      }
+      /* Altura = topo do perfil + 2 fileiras de 3 fotos quadradas (2/3 da largura) */
+      .insta iframe {
+        --perfil: 160px;
+        display: block;
+        width: 100%;
+        height: 520px;
+        height: calc(var(--perfil) + 66.67cqw);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: #fff;
+        color-scheme: light;
+      }
+      @media (max-width: 860px) {
+        .insta {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 28px;
+        }
+      }
+      @media (max-width: 480px) {
+        .insta .btn {
+          width: 100%;
+        }
+        .insta iframe {
+          --perfil: 149px;
+        }
+      }
+
       /* Chamada final */
       .final {
         background:
@@ -1681,6 +1726,31 @@
         </div>
       </section>
 
+      <!-- ---------- Instagram ---------- -->
+      <section class="block" id="instagram">
+        <div class="wrap insta">
+          <div>
+            <span class="eyebrow">No Instagram</span>
+            <h2>Siga o @wdifit.app</h2>
+            <p>
+              Vídeos curtos mostrando como usar o app, dicas de treino e as novidades de cada versão.
+              Estes são os nossos posts mais recentes.
+            </p>
+            <a class="btn btn-primary" href="https://www.instagram.com/wdifit.app/" rel="noopener"
+              >Seguir no Instagram</a
+            >
+          </div>
+          <div class="insta-frame">
+            <iframe
+              src="https://www.instagram.com/wdifit.app/embed/"
+              title="Posts mais recentes do @wdifit.app no Instagram"
+              loading="lazy"
+              scrolling="no"
+            ></iframe>
+          </div>
+        </div>
+      </section>
+
       <!-- ---------- Dúvidas ---------- -->
       <section class="block" id="duvidas">
         <div class="wrap">
@@ -1804,6 +1874,7 @@
       <div class="wrap">
         <span>© 2026 WDI Fit. Todos os direitos reservados.</span>
         <nav aria-label="Links">
+          <a href="https://www.instagram.com/wdifit.app/" rel="noopener">Instagram</a>
           <a href="testadores/">Seja testador</a>
           <a href="suporte/">Suporte</a>
           <a href="privacidade/">Privacidade</a>
